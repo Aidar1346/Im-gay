@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sklep Budowlany</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #f8f9fa; margin: 0; padding: 15px; color: #212529; }
+        .header { text-align: center; margin-bottom: 25px; border-bottom: 2px solid #dee2e6; padding-bottom: 10px; }
+        .card { background: white; border-radius: 15px; padding: 15px; margin-bottom: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+        .card h3 { margin: 0 0 8px 0; font-size: 18px; color: #343a40; }
+        .desc { font-size: 14px; color: #6c757d; margin-bottom: 10px; }
+        .price { font-weight: bold; color: #28a745; font-size: 22px; margin-bottom: 15px; }
+        button { background: #0088cc; color: white; border: none; padding: 14px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        button:active { background: #0077b3; transform: scale(0.97); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>🏗️ Sklep Budowlany</h2>
+        <p>Wybierz materiały budowlane</p>
+    </div>
+
+    <div id="catalog">
+        <div class="card">
+            <h3>Cement Portlandzki M500</h3>
+            <p class="desc">Worek 50kg, wysoka wytrzymałość.</p>
+            <div class="price">49.99 PLN</div>
+            <button onclick="buy('Cement M500', 49.99)">Dodaj do koszyka</button>
+        </div>
+        
+        <div class="card">
+            <h3>Cegła klinkierowa</h3>
+            <p class="desc">Paleta 100 sztuk, kolor czerwony.</p>
+            <div class="price">185.00 PLN</div>
+            <button onclick="buy('Cegła klinkierowa', 185.00)">Dodaj do koszyka</button>
+        </div>
+
+        <div class="card">
+            <h3>Płyta GK Standard</h3>
+            <p class="desc">Wymiary 1200x2000x12.5 mm.</p>
+            <div class="price">32.50 PLN</div>
+            <button onclick="buy('Płyta GK', 32.50)">Dodaj do koszyka</button>
+        </div>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function buy(name, price) {
+            let data = {
+                title: name,
+                price: price
+            };
+            tg.sendData(JSON.stringify(data)); 
+            tg.close();
+        }
+    </script>
+</body>
+</html>
+
